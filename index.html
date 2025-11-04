@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Aprendo a leer — Mockup accesible</title>
+  <style>
+    :root{
+      --bg:#f6f7f9; --card:#ffffff; --accent:#005ea2; --accent-2:#ff8200; --muted:#6b7280;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    body{margin:0;background:var(--bg);color:#0b1220}
+    header{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;padding:18px 20px;display:flex;align-items:center;gap:12px}
+    header h1{font-size:20px;margin:0}
+    .container{max-width:960px;margin:24px auto;padding:0 16px}
+    .controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+    .btn{background:var(--card);border:2px solid #e6e8eb;padding:10px 14px;border-radius:12px;cursor:pointer;box-shadow:0 2px 6px rgba(10,10,10,0.05);font-weight:600}
+    .btn:focus{outline:3px solid #ffdca8}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+    .card{background:var(--card);border-radius:16px;padding:18px;text-align:center;border:2px solid #e9eef6}
+    .letter{font-size:46px;font-weight:700;margin:6px 0}
+    .word{font-size:18px;margin:6px 0;color:var(--muted)}
+    .play{display:inline-flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;border:none;cursor:pointer;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;font-weight:700}
+    .play:focus{outline:3px solid #ffdca8}
+    .options{display:flex;gap:8px;align-items:center}
+    .pattern{width:36px;height:36px;border-radius:8px;display:inline-block}
+    /* patterns for people with color confusion */
+    .pattern.p1{background-image:repeating-linear-gradient(135deg,#005ea2 0 6px, #ffdca8 6px 12px)}
+    .pattern.p2{background-image:repeating-linear-gradient(0deg,#ff8200 0 6px,#ffffff 6px 12px)}
+    .big{font-size:62px}
+    /* High contrast mode */
+    .high-contrast{background:#000;color:#fff}
+    /* Responsive adjustments */
+    @media (max-width:420px){.letter{font-size:38px}}
+  </style>
+</head>
+<body>
+  <header>
+    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+      <rect width="24" height="24" rx="6" fill="white" opacity="0.12"/>
+      <path d="M5 12h14" stroke="white" stroke-width="1.6" stroke-linecap="round"/>
+    </svg>
+    <h1>Aprendo a leer — página accesible</h1>
+  </header>
+
+  <main class="container" id="app">
+    <div class="controls" role="region" aria-label="Controles de accesibilidad">
+      <button class="btn" id="increase" aria-pressed="false">Aumentar tamaño</button>
+      <button class="btn" id="contrast" aria-pressed="false">Contraste alto</button>
+      <div style="display:flex;align-items:center;gap:8px">
+        <span class="btn" style="padding:8px 10px">Paleta</span>
+        <button class="pattern p1" data-palette="p1" title="Patrón 1" aria-label="Seleccionar patrón 1"></button>
+        <button class="pattern p2" data-palette="p2" title="Patrón 2" aria-label="Seleccionar patrón 2"></button>
+      </div>
+      <div style="margin-left:auto;display:flex;gap:8px;align-items:center">
+        <label for="voiceSelect">Voz:</label>
+        <select id="voiceSelect" class="btn" aria-label="Seleccionar voz"></select>
+      </div>
+    </div>
+
+    <h3 style="margin-top:0;color:#374151">Toca una letra o palabra para escuchar su sonido. Puedes usar el teclado: Tab para navegar y Enter/Espacio para activar.</h3>
+<button class="play" aria-label="Reproducir sonido de Toca una letra o palabra para escuchar su sonido. Puedes usar el teclado: Tab para navegar y Enter/Espacio para activar">🔊 Escuchar</button>
+<hr>
+
+    <section class="grid" aria-label="Letras y palabras">
+      <!-- sample cards -->
+      <div class="card" data-text="A" tabindex="0" role="button" aria-label="Letra A: escuchar">
+        <div class="letter">A</div>
+        <div class="word">a — /a/</div>
+        <button class="play" aria-label="Reproducir sonido de A">🔊 Escuchar</button>
+      </div>
+
+      <div class="card" data-text="Oso" tabindex="0" role="button" aria-label="Palabra Oso: escuchar">
+        <div class="letter">Oso</div>
+        <div class="word">O-so — animal</div>
+        <button class="play" aria-label="Reproducir sonido de Oso">🔊 Escuchar</button>
+      </div>
+
+      <div class="card" data-text="E" tabindex="0" role="button" aria-label="Letra E: escuchar">
+        <div class="letter">E</div>
+        <div class="word">e — /e/</div>
+        <button class="play" aria-label="Reproducir sonido de E">🔊 Escuchar</button>
+      </div>
+
+      <div class="card" data-text="Sol" tabindex="0" role="button" aria-label="Palabra Sol: escuchar">
+        <div class="letter">Sol</div>
+        <div class="word">Sol — /sol/</div>
+        <button class="play" aria-label="Reproducir sonido de Sol">🔊 Escuchar</button>
+      </div>
+
+      <div class="card" data-text="M" tabindex="0" role="button" aria-label="Letra M: escuchar">
+        <div class="letter">M</div>
+        <div class="word">m — /m/</div>
+        <button class="play" aria-label="Reproducir sonido de M">🔊 Escuchar</button>
+      </div>
+
+      <div class="card" data-text="Casa" tabindex="0" role="button" aria-label="Palabra Casa: escuchar">
+        <div class="letter">Casa</div>
+        <div class="word">Ca-sa</div>
+        <button class="play" aria-label="Reproducir sonido de Casa">🔊 Escuchar</button>
+      </div>
+
+    </section>
+
+    
+  <script>
+    // Accessibility + audio using Web Speech API
+    const synth = window.speechSynthesis;
+    const voiceSelect = document.getElementById('voiceSelect');
+    const increase = document.getElementById('increase');
+    const contrast = document.getElementById('contrast');
+
+    function populateVoices(){
+      const voices = synth.getVoices();
+      voiceSelect.innerHTML = '';
+      voices.forEach((v,i)=>{
+        const opt = document.createElement('option');
+        opt.value = i; opt.textContent = v.name + ' (' + v.lang + ')';
+        voiceSelect.appendChild(opt);
+      });
+    }
+    populateVoices();
+    if(speechSynthesis.onvoiceschanged !== undefined){speechSynthesis.onvoiceschanged = populateVoices}
+
+    // play function
+    function speak(text){
+      if(!synth) return alert('Tu navegador no soporta síntesis de voz.');
+      synth.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      const vIndex = voiceSelect.value;
+      const voices = synth.getVoices();
+      if(voices[vIndex]) u.voice = voices[vIndex];
+      u.rate = 0.95; u.pitch = 1;
+      synth.speak(u);
+    }
+
+    // card interactions
+    document.querySelectorAll('.card').forEach(card=>{
+      const playBtn = card.querySelector('.play');
+      function handleActivate(){
+        const text = card.dataset.text || card.querySelector('.letter').textContent;
+        speak(text);
+        // small visual feedback
+        card.animate([{transform:'scale(1)'},{transform:'scale(0.98)'},{transform:'scale(1)'}],{duration:220});
+      }
+      playBtn.addEventListener('click',e=>{e.stopPropagation(); handleActivate();});
+      card.addEventListener('click',handleActivate);
+      card.addEventListener('keydown',e=>{ if(e.key==='Enter' || e.key===' ') { e.preventDefault(); handleActivate(); } });
+    });
+
+    // Controls
+    let big = false, high = false;
+    increase.addEventListener('click',()=>{
+      big = !big; document.body.classList.toggle('big',big);
+      increase.setAttribute('aria-pressed', String(big));
+      document.querySelectorAll('.letter').forEach(el=>el.style.fontSize = big? '72px':'46px');
+    });
+
+    contrast.addEventListener('click',()=>{
+      high = !high; document.body.classList.toggle('high-contrast',high);
+      contrast.setAttribute('aria-pressed', String(high));
+    });
+
+    // Pattern buttons
+    document.querySelectorAll('[data-palette]').forEach(b=>{
+      b.addEventListener('click',()=>{
+        const p = b.dataset.palette;
+        if(p==='p1') document.body.style.background = 'repeating-linear-gradient(135deg,#e6f0fb 0 12px,#fff 12px 24px)';
+        if(p==='p2') document.body.style.background = 'repeating-linear-gradient(0deg,#fff7ed 0 12px,#fff 12px 24px)';
+      });
+    });
+
+    // keyboard: focus visible
+    document.addEventListener('keydown',e=>{
+      if(e.key==='Tab') document.body.classList.add('show-focus');
+    });
+
+  </script>
+</body>
+</html>
